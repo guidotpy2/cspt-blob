@@ -1,0 +1,7 @@
+name: p
+on: [push]
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ZZPAYLOADSTART[{"kind":"zz","line":1,"column":1,"end_column":2,"source":"zzsrc","suggestion":"zzsug"}]ZZPAYLOADEND
