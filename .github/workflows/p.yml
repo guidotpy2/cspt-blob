@@ -4,4 +4,9 @@ jobs:
   j:
     runs-on: ubuntu-latest
     steps:
-      - run: echo ZZPAYLOADSTART[{"kind":"zz","line":1,"column":1,"end_column":2,"source":"zzsrc","suggestion":"zzsug"}]ZZPAYLOADEND
+      - run: |
+          printf '[{"kind":"zz","line":1,"column":1,"end_column":2,"source":"zzsrc","suggestion":"zzsug"}]' > payload.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zzart
+          path: payload.json
